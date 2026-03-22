@@ -1,0 +1,795 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portfolio – Noël Tiendrébéogo</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0A1628;
+    --navy-mid: #112240;
+    --blue: #1B4FD8;
+    --blue-light: #2D6BFF;
+    --gold: #C8963E;
+    --gold-light: #E8B95A;
+    --cream: #F5F0E8;
+    --white: #FFFFFF;
+    --grey-light: #E8ECF2;
+    --grey-text: #8892A4;
+    --text: #1A2332;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--navy);
+    color: var(--white);
+    overflow-x: hidden;
+  }
+
+  /* ─── COVER PAGE ─────────────────────────────────────────── */
+  .cover {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #0A1628 0%, #0D1F42 50%, #112240 100%);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 80px 10%;
+    position: relative;
+    overflow: hidden;
+    page-break-after: always;
+  }
+
+  .cover::before {
+    content: '';
+    position: absolute;
+    top: -120px; right: -120px;
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(27,79,216,0.18) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+  .cover::after {
+    content: '';
+    position: absolute;
+    bottom: -80px; left: 30%;
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(200,150,62,0.10) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+
+  .cover-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 32px;
+    border-left: 3px solid var(--gold);
+    padding-left: 16px;
+  }
+
+  .cover-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(52px, 9vw, 100px);
+    font-weight: 900;
+    line-height: 0.95;
+    letter-spacing: -2px;
+    margin-bottom: 8px;
+  }
+  .cover-title span {
+    color: var(--gold);
+  }
+
+  .cover-name {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(28px, 4vw, 48px);
+    font-weight: 700;
+    color: var(--cream);
+    margin-bottom: 24px;
+    letter-spacing: -0.5px;
+  }
+
+  .cover-sub {
+    font-size: 15px;
+    color: var(--grey-text);
+    font-weight: 300;
+    max-width: 480px;
+    line-height: 1.7;
+    margin-bottom: 48px;
+  }
+
+  .cover-stats {
+    display: flex;
+    gap: 40px;
+    flex-wrap: wrap;
+    margin-bottom: 56px;
+  }
+  .stat-item {
+    text-align: left;
+  }
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 36px;
+    font-weight: 900;
+    color: var(--gold);
+    display: block;
+    line-height: 1;
+  }
+  .stat-label {
+    font-size: 11px;
+    color: var(--grey-text);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-top: 4px;
+    display: block;
+  }
+
+  .cover-contact {
+    display: flex;
+    gap: 24px;
+    flex-wrap: wrap;
+  }
+  .contact-chip {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.12);
+    padding: 10px 18px;
+    border-radius: 6px;
+    font-size: 12px;
+    color: var(--grey-light);
+    font-family: 'Space Mono', monospace;
+    letter-spacing: 0.5px;
+  }
+
+  .cover-decor {
+    position: absolute;
+    right: 8%;
+    top: 50%;
+    transform: translateY(-50%);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    opacity: 0.12;
+  }
+  .decor-block {
+    width: 120px;
+    height: 120px;
+    border: 1px solid var(--white);
+    border-radius: 4px;
+  }
+  .decor-block:nth-child(1) { background: var(--blue); opacity: 0.8; }
+  .decor-block:nth-child(4) { background: var(--gold); opacity: 0.8; }
+
+  /* ─── SECTION INTRO ──────────────────────────────────────── */
+  .positioning {
+    background: var(--navy-mid);
+    padding: 80px 10%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+    page-break-after: always;
+  }
+
+  .pos-left h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 42px;
+    font-weight: 900;
+    line-height: 1.1;
+    margin-bottom: 24px;
+  }
+  .pos-left h2 span { color: var(--gold); }
+
+  .pos-left p {
+    font-size: 15px;
+    line-height: 1.85;
+    color: #B0BCC8;
+    margin-bottom: 16px;
+  }
+
+  .pos-right {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .expertise-card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-left: 3px solid var(--gold);
+    padding: 20px 24px;
+    border-radius: 6px;
+  }
+  .expertise-card h4 {
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 8px;
+  }
+  .expertise-card p {
+    font-size: 13px;
+    color: #8892A4;
+    line-height: 1.6;
+  }
+
+  .bailleurs-row {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 8px;
+  }
+  .bailleur-tag {
+    background: rgba(27,79,216,0.15);
+    border: 1px solid rgba(27,79,216,0.3);
+    color: #7AABFF;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    padding: 5px 12px;
+    border-radius: 20px;
+    text-transform: uppercase;
+  }
+
+  /* ─── SECTION HEADER ─────────────────────────────────────── */
+  .section-header {
+    background: var(--navy);
+    padding: 70px 10% 40px;
+  }
+
+  .section-number {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 4px;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 12px;
+    display: block;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(36px, 5vw, 64px);
+    font-weight: 900;
+    line-height: 1;
+    letter-spacing: -1px;
+  }
+
+  .section-line {
+    width: 60px;
+    height: 3px;
+    background: var(--gold);
+    margin-top: 20px;
+  }
+
+  /* ─── CARDS GRID ─────────────────────────────────────────── */
+  .cards-section {
+    background: var(--navy);
+    padding: 0 10% 80px;
+  }
+
+  .cards-grid {
+    display: grid;
+    gap: 20px;
+  }
+  .cards-grid.cols-3 { grid-template-columns: repeat(3, 1fr); }
+  .cards-grid.cols-2 { grid-template-columns: repeat(2, 1fr); }
+
+  .card {
+    background: var(--navy-mid);
+    border: 1px solid rgba(255,255,255,0.07);
+    border-radius: 10px;
+    overflow: hidden;
+    transition: transform 0.25s ease, border-color 0.25s ease;
+    text-decoration: none;
+    display: flex;
+    flex-direction: column;
+  }
+  .card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(200,150,62,0.4);
+  }
+
+  .card-icon-zone {
+    height: 130px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .card-icon-zone.blue { background: linear-gradient(135deg, #0D2347 0%, #1B3B7A 100%); }
+  .card-icon-zone.gold { background: linear-gradient(135deg, #2A1F0A 0%, #4A3315 100%); }
+  .card-icon-zone.dark { background: linear-gradient(135deg, #0A0F1A 0%, #1A2338 100%); }
+  .card-icon-zone.teal { background: linear-gradient(135deg, #0A2520 0%, #0D3A32 100%); }
+
+  .card-icon-zone .big-icon {
+    font-size: 52px;
+    opacity: 0.85;
+    z-index: 1;
+  }
+  .card-icon-zone::before {
+    content: '';
+    position: absolute;
+    top: -20px; right: -20px;
+    width: 120px; height: 120px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.03);
+  }
+
+  .card-number-badge {
+    position: absolute;
+    top: 12px; left: 12px;
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.15);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    font-weight: 700;
+    color: rgba(255,255,255,0.7);
+  }
+
+  .card-body {
+    padding: 20px 22px 22px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .card-category {
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 600;
+    margin-bottom: 8px;
+    font-family: 'Space Mono', monospace;
+  }
+
+  .card-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 17px;
+    font-weight: 700;
+    line-height: 1.3;
+    color: var(--white);
+    margin-bottom: 10px;
+    flex: 1;
+  }
+
+  .card-desc {
+    font-size: 12px;
+    color: #6B7A8D;
+    line-height: 1.6;
+    margin-bottom: 18px;
+  }
+
+  .card-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--gold-light);
+    text-decoration: none;
+    border-top: 1px solid rgba(255,255,255,0.06);
+    padding-top: 14px;
+    transition: gap 0.2s;
+  }
+  .card-link:hover { gap: 12px; }
+  .card-link::after { content: '→'; }
+
+  /* FEATURED CARD */
+  .card.featured {
+    grid-column: span 2;
+    flex-direction: row;
+  }
+  .card.featured .card-icon-zone {
+    width: 220px;
+    min-width: 220px;
+    height: auto;
+    flex-shrink: 0;
+  }
+  .card.featured .card-icon-zone .big-icon { font-size: 64px; }
+
+  /* ─── DIVIDER ─────────────────────────────────────────────── */
+  .divider {
+    border: none;
+    border-top: 1px solid rgba(255,255,255,0.07);
+    margin: 0 10%;
+  }
+
+  /* ─── FOOTER ─────────────────────────────────────────────── */
+  .footer {
+    background: #060D1A;
+    padding: 60px 10%;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 40px;
+    align-items: start;
+  }
+
+  .footer-note {
+    background: rgba(200,150,62,0.08);
+    border: 1px solid rgba(200,150,62,0.2);
+    border-left: 4px solid var(--gold);
+    padding: 24px 28px;
+    border-radius: 8px;
+    max-width: 580px;
+  }
+  .footer-note p {
+    font-size: 13px;
+    color: #A0B0C0;
+    line-height: 1.8;
+  }
+  .footer-note p strong {
+    color: var(--gold-light);
+    display: block;
+    font-size: 12px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+    font-family: 'Space Mono', monospace;
+  }
+
+  .footer-contact {
+    text-align: right;
+  }
+  .footer-contact h4 {
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--grey-text);
+    margin-bottom: 16px;
+    font-family: 'Space Mono', monospace;
+  }
+  .footer-contact p {
+    font-size: 13px;
+    color: #B0BCC8;
+    margin-bottom: 6px;
+    line-height: 1.6;
+  }
+  .footer-contact a {
+    color: var(--gold-light);
+    text-decoration: none;
+    font-size: 13px;
+  }
+
+  .footer-bottom {
+    background: #060D1A;
+    padding: 20px 10%;
+    border-top: 1px solid rgba(255,255,255,0.05);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .footer-bottom p {
+    font-size: 11px;
+    color: #3A4A5C;
+    font-family: 'Space Mono', monospace;
+  }
+
+  /* ─── PAGE BREAK HELPERS ─────────────────────────────────── */
+  @media print {
+    .cover, .positioning { page-break-after: always; }
+    .section-header, .cards-section { page-break-inside: avoid; }
+    body { background: var(--navy); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════════
+     COVER PAGE
+══════════════════════════════════════════════════ -->
+<section class="cover">
+  <div class="cover-decor">
+    <div class="decor-block"></div>
+    <div class="decor-block"></div>
+    <div class="decor-block"></div>
+    <div class="decor-block"></div>
+  </div>
+
+  <p class="cover-label">Portfolio Professionnel · 2026</p>
+
+  <h1 class="cover-title">PORT<span>FOLIO</span></h1>
+  <p class="cover-name">Noël Tiendrébéogo</p>
+
+  <p class="cover-sub">
+    Spécialiste Communication Stratégique &amp; Gestion des Connaissances<br>
+    Projets financés par bailleurs internationaux · UE · MFA Finland · GIZ · USAID
+  </p>
+
+  <div class="cover-stats">
+    <div class="stat-item">
+      <span class="stat-num">+10</span>
+      <span class="stat-label">Ans d'expérience</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-num">+300</span>
+      <span class="stat-label">Contenus multimédias</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-num">+50K</span>
+      <span class="stat-label">Personnes sensibilisées</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-num">+36</span>
+      <span class="stat-label">Success stories rédigées</span>
+    </div>
+  </div>
+
+  <div class="cover-contact">
+    <span class="contact-chip">📍 Bouaké / Abidjan, Côte d'Ivoire</span>
+    <span class="contact-chip">📞 +225 07 48 004 896</span>
+    <span class="contact-chip">✉ noeltiendrebeogo702@gmail.com</span>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════
+     POSITIONNEMENT
+══════════════════════════════════════════════════ -->
+<section class="positioning">
+  <div class="pos-left">
+    <h2>Positionnement<br><span>Professionnel</span></h2>
+    <p>
+      Expert en communication stratégique et capitalisation, je maîtrise l'intégralité du cycle de production — de la collecte terrain à la livraison de supports conformes aux exigences bailleurs.
+    </p>
+    <p>
+      Rédacteur chevronné, je produis des contenus à haute valeur narrative : success stories, études de cas, rapports narratifs finaux, articles web, communiqués de presse, newsletters et brochures institutionnelles — toujours adaptés au public cible.
+    </p>
+    <p>
+      Ma double expertise rédactionnelle et audiovisuelle, couplée à une expérience multi-bailleurs, me permet d'assurer une communication d'impact cohérente sur tous les supports.
+    </p>
+    <div class="bailleurs-row">
+      <span class="bailleur-tag">UE / ECHO</span>
+      <span class="bailleur-tag">MFA Finland</span>
+      <span class="bailleur-tag">USAID</span>
+      <span class="bailleur-tag">GIZ</span>
+      <span class="bailleur-tag">Cargill</span>
+    </div>
+  </div>
+
+  <div class="pos-right">
+    <div class="expertise-card">
+      <h4>✍️ Expertise Rédactionnelle</h4>
+      <p>Success stories, études de cas, articles web, communiqués de presse, rapports narratifs, newsletters — rédaction orientée impact et conformité bailleur.</p>
+    </div>
+    <div class="expertise-card">
+      <h4>🎬 Production Audiovisuelle</h4>
+      <p>Films de capitalisation, capsules vidéo thématiques, after movies, direction documentaire, montage et post-production.</p>
+    </div>
+    <div class="expertise-card">
+      <h4>📊 Design & Infographie</h4>
+      <p>Infographies institutionnelles, kits de visibilité, brochures illustrées, supports de formation, charte graphique — Canva Pro · Adobe Suite.</p>
+    </div>
+    <div class="expertise-card">
+      <h4>🌍 Langues & Accessibilité</h4>
+      <p>Français (courant) · Anglais (intermédiaire) · Mooré · Malinké — communication adaptée aux publics non-lettrés et aux bailleurs internationaux.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════
+     SECTION 01 — RÉDACTION & CAPITALISATION
+══════════════════════════════════════════════════ -->
+<div class="section-header">
+  <span class="section-number">01 · Réalisations</span>
+  <h2 class="section-title">Rédaction &amp;<br>Capitalisation</h2>
+  <div class="section-line"></div>
+</div>
+
+<div class="cards-section">
+  <div class="cards-grid cols-3">
+
+    <!-- CARD 1 — Livret de capitalisation -->
+    <a class="card featured" href="https://drive.google.com/file/d/1yXtb5RQczyfgc15n_3cWqNp081OlGfn-/view?usp=sharing" target="_blank">
+      <div class="card-icon-zone blue" style="width:220px;min-width:220px;height:auto;">
+        <div class="card-number-badge">01</div>
+        <span class="big-icon">📖</span>
+      </div>
+      <div class="card-body">
+        <span class="card-category">Capitalisation · Rédaction</span>
+        <h3 class="card-title">Livret de Capitalisation &amp; Histoires à Succès — Projet CSSP</h3>
+        <p class="card-desc">Livret stratégique de +45 pages documentant les résultats du projet CSSP financé par MFA Finland. Intègre 36 success stories, études de cas terrain, synthèse des bonnes pratiques, visuels et données d'impact — validé par Save the Children International.</p>
+        <span class="card-link">Consulter le livret</span>
+      </div>
+    </a>
+
+    <!-- CARD 2 — Short Report -->
+    <a class="card" href="https://drive.google.com/file/d/1GKl6nRNBtvbbZA1SQaYVxNp5cIHgtQKV/view?usp=sharing" target="_blank">
+      <div class="card-icon-zone dark">
+        <div class="card-number-badge">02</div>
+        <span class="big-icon">📄</span>
+      </div>
+      <div class="card-body">
+        <span class="card-category">Rapport · Communication</span>
+        <h3 class="card-title">Short Report — Projet CSSP MFA Finland</h3>
+        <p class="card-desc">Article de communication illustré (2 pages) synthétisant les résultats clés du projet à destination des parties prenantes institutionnelles et du bailleur.</p>
+        <span class="card-link">Consulter le rapport</span>
+      </div>
+    </a>
+
+    <!-- CARD 3 — Atelier de clôture -->
+    <a class="card" href="https://drive.google.com/file/d/1PePH8uKfPmRxJoYodPOJ3PclXzJKrDs8/view?usp=sharing" target="_blank">
+      <div class="card-icon-zone teal">
+        <div class="card-number-badge">03</div>
+        <span class="big-icon">📑</span>
+      </div>
+      <div class="card-body">
+        <span class="card-category">Capitalisation · Événement</span>
+        <h3 class="card-title">Capitalisation Atelier de Clôture — CSSP MFA Finland</h3>
+        <p class="card-desc">Documentation complète de l'atelier de clôture du projet CSSP : compte-rendu narratif, leçons apprises, témoignages et recommandations formalisées.</p>
+        <span class="card-link">Voir les livrables</span>
+      </div>
+    </a>
+
+    <!-- CARD 4 — Newsletter -->
+    <a class="card" href="https://drive.google.com/file/d/1ko_59a1q7oQykdSaSkqLisvGpcaWQ5IE/view?usp=sharing" target="_blank">
+      <div class="card-icon-zone gold">
+        <div class="card-number-badge">04</div>
+        <span class="big-icon">📰</span>
+      </div>
+      <div class="card-body">
+        <span class="card-category">Newsletter · Publication</span>
+        <h3 class="card-title">Newsletter Projet TVET 2</h3>
+        <p class="card-desc">Publication institutionnelle trimestrielle destinée aux partenaires du projet TVET 2. Rédaction, mise en page et coordination éditoriale complète.</p>
+        <span class="card-link">Lire la newsletter</span>
+      </div>
+    </a>
+
+    <!-- CARD 5 — Capsules Success Stories -->
+    <a class="card" href="https://drive.google.com/drive/folders/1EzqA3Or83xvDV4313L24Pt2q0LIY72M5?usp=sharing" target="_blank">
+      <div class="card-icon-zone blue">
+        <div class="card-number-badge">05</div>
+        <span class="big-icon">🌟</span>
+      </div>
+      <div class="card-body">
+        <span class="card-category">Success Stories · Témoignages</span>
+        <h3 class="card-title">Dossier Histoires à Succès — CSSP MFA Finland</h3>
+        <p class="card-desc">Dossier complet des capsules d'histoires à succès du projet CSSP. Portraits de bénéficiaires, témoignages terrains et récits d'impact communautaire validés par le bailleur.</p>
+        <span class="card-link">Voir le dossier</span>
+      </div>
+    </a>
+
+  </div>
+</div>
+
+<hr class="divider">
+
+<!-- ═══════════════════════════════════════════════
+     SECTION 02 — FILMS DE CAPITALISATION
+══════════════════════════════════════════════════ -->
+<div class="section-header">
+  <span class="section-number">02 · Réalisations</span>
+  <h2 class="section-title">Films de<br>Capitalisation</h2>
+  <div class="section-line"></div>
+</div>
+
+<div class="cards-section">
+  <div class="cards-grid cols-2">
+
+    <!-- CARD 6 — Film CSSP MFA -->
+    <a class="card featured" href="https://drive.google.com/file/d/1w5M0SkSEgCylEOt61K96Jmh-KqtbYh0c/view?usp=sharing" target="_blank">
+      <div class="card-icon-zone blue" style="width:200px;min-width:200px;height:auto;">
+        <div class="card-number-badge">06</div>
+        <span class="big-icon">🎬</span>
+      </div>
+      <div class="card-body">
+        <span class="card-category">Film Institutionnel · 12 min</span>
+        <h3 class="card-title">Film de Capitalisation — Projet CSSP MFA Finland</h3>
+        <p class="card-desc">Documentaire institutionnel de 12 minutes couvrant 4 régions (Bondoukou, Bouna, Tanda, Abidjan), 12 ONG partenaires et +40 communautés bénéficiaires. Direction, tournage, montage et post-production complète.</p>
+        <span class="card-link">Visionner le film</span>
+      </div>
+    </a>
+
+    <!-- CARD 7 — Film PACTE -->
+    <a class="card" href="https://youtu.be/jkWK_F6lbj0" target="_blank">
+      <div class="card-icon-zone gold">
+        <div class="card-number-badge">07</div>
+        <span class="big-icon">🎥</span>
+      </div>
+      <div class="card-body">
+        <span class="card-category">Film Institutionnel · YouTube</span>
+        <h3 class="card-title">Film de Capitalisation — Projet PACTE</h3>
+        <p class="card-desc">Film de capitalisation du Projet PACTE (Save the Children). Documentation des impacts communautaires, témoignages bénéficiaires et résultats clés — publication officielle sur YouTube.</p>
+        <span class="card-link">Voir sur YouTube</span>
+      </div>
+    </a>
+
+  </div>
+</div>
+
+<hr class="divider">
+
+<!-- ═══════════════════════════════════════════════
+     SECTION 03 — INFOGRAPHIES & DESIGN VISUEL
+══════════════════════════════════════════════════ -->
+<div class="section-header">
+  <span class="section-number">03 · Réalisations</span>
+  <h2 class="section-title">Infographies &amp;<br>Visibilité Bailleurs</h2>
+  <div class="section-line"></div>
+</div>
+
+<div class="cards-section">
+  <div class="cards-grid cols-3">
+
+    <!-- CARD 8 — Dossier infographies -->
+    <a class="card featured" href="https://drive.google.com/file/d/1vIKQS79PnsLhczIjpteM7SPGJ6NbIBWK/view?usp=sharing" target="_blank">
+      <div class="card-icon-zone teal" style="width:220px;min-width:220px;height:auto;">
+        <div class="card-number-badge">08</div>
+        <span class="big-icon">📊</span>
+      </div>
+      <div class="card-body">
+        <span class="card-category">Infographies · Dossier Complet</span>
+        <h3 class="card-title">Dossier Infographies Institutionnelles</h3>
+        <p class="card-desc">Dossier complet d'infographies conçues pour la communication institutionnelle, les bulletins internes et les réseaux sociaux. Données d'impact, statistiques projets, schémas explicatifs — conformes aux chartes graphiques des bailleurs.</p>
+        <span class="card-link">Découvrir les infographies</span>
+      </div>
+    </a>
+
+    <!-- CARD 9 — Éléments de visibilité CSSP -->
+    <a class="card" href="https://drive.google.com/file/d/1XSqr5_lDmWboutwRoDSrPWEz84xoCyHz/view?usp=sharing" target="_blank">
+      <div class="card-icon-zone blue">
+        <div class="card-number-badge">09</div>
+        <span class="big-icon">🎨</span>
+      </div>
+      <div class="card-body">
+        <span class="card-category">Kit Visibilité · Branding</span>
+        <h3 class="card-title">Éléments de Visibilité — Projet CSSP MFA Finland</h3>
+        <p class="card-desc">Kits de visibilité complets conformes aux guidelines Save the Children et MFA Finland : banderoles, kakémonos, t-shirts, maquettes print et supports événementiels.</p>
+        <span class="card-link">Voir les éléments</span>
+      </div>
+    </a>
+
+    <!-- CARD 10 — Formation photo humanitaire -->
+    <a class="card" href="https://drive.google.com/file/d/1Vxql2Gu84o53xMHxKiZBnbyODG4VhzqI/view?usp=sharing" target="_blank">
+      <div class="card-icon-zone dark">
+        <div class="card-number-badge">10</div>
+        <span class="big-icon">📸</span>
+      </div>
+      <div class="card-body">
+        <span class="card-category">Formation · Photographie</span>
+        <h3 class="card-title">Formation — Photographie Humanitaire</h3>
+        <p class="card-desc">Module de formation à la photographie humanitaire : éthique de l'image, cadrage, storytelling visuel, droits des personnes photographiées — conçu pour les équipes terrain des ONG.</p>
+        <span class="card-link">Voir la formation</span>
+      </div>
+    </a>
+
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════
+     FOOTER
+══════════════════════════════════════════════════ -->
+<footer class="footer">
+  <div class="footer-note">
+    <p>
+      <strong>⚠ Note Importante</strong>
+      Les réalisations présentées dans ce portfolio sont non exhaustives et constituent une sélection représentative du travail accompli. D'autres ressources — articles, communiqués de presse, rapports narratifs finaux, capsules vidéo supplémentaires, supports de formation, campagnes réseaux sociaux — peuvent être soumises sur simple demande.
+    </p>
+  </div>
+
+  <div class="footer-contact">
+    <h4>Contact</h4>
+    <p>Noël Tiendrébéogo</p>
+    <p>📞 +225 07 48 004 896</p>
+    <p><a href="mailto:noeltiendrebeogo702@gmail.com">noeltiendrebeogo702@gmail.com</a></p>
+    <p><a href="https://linkedin.com/in/noel-tiendrebeogo" target="_blank">linkedin.com/in/noel-tiendrebeogo</a></p>
+    <p style="margin-top:10px;color:#3A4A5C;font-size:11px;">Bouaké / Abidjan — Côte d'Ivoire<br>Disponible pour missions terrain</p>
+  </div>
+</footer>
+
+<div class="footer-bottom">
+  <p>© 2026 · Noël Tiendrébéogo · Portfolio Communication &amp; Capitalisation</p>
+  <p>Confidentiel · Usage recrutement uniquement</p>
+</div>
+
+</body>
+</html>
